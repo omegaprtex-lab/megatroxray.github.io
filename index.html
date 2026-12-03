@@ -26,7 +26,7 @@
       --max-width: 1080px;
     }
 
-    * {
+    *, *::before, *::after {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
@@ -75,13 +75,15 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      height: 74px;
+      min-height: 74px;
+      padding: 8px 0;
       gap: 16px;
     }
 
     .brand {
       display: flex;
       flex-direction: column;
+      min-width: 0;
     }
 
     .brand-title {
@@ -105,6 +107,7 @@
       gap: 22px;
       font-size: 0.9rem;
       color: var(--text-muted);
+      flex-shrink: 0;
     }
 
     .nav-links a:hover {
@@ -124,6 +127,7 @@
       cursor: pointer;
       border: 1px solid transparent;
       font-family: inherit;
+      white-space: nowrap;
     }
 
     .btn-primary {
@@ -155,6 +159,13 @@
       padding: 76px 0 68px;
       border-bottom: 1px solid var(--border);
       background: radial-gradient(circle at 85% 20%, rgba(47, 93, 80, 0.08), transparent 50%);
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.85fr);
+      gap: 44px;
+      align-items: center;
     }
 
     .hero-box {
@@ -212,6 +223,23 @@
       display: flex;
       flex-wrap: wrap;
       gap: 12px;
+    }
+
+    .hero-photo-wrap {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-strong);
+      border-radius: 18px;
+      padding: 12px;
+      box-shadow: 0 14px 30px rgba(30, 40, 36, 0.06);
+    }
+
+    .hero-photo {
+      display: block;
+      width: 100%;
+      aspect-ratio: 4 / 5;
+      object-fit: cover;
+      object-position: center top;
+      border-radius: 12px;
     }
 
     /* Sections */
@@ -331,6 +359,12 @@
       font-size: 0.96rem;
     }
 
+    .cta-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
     footer {
       padding: 32px 0 42px;
       color: var(--text-dim);
@@ -351,12 +385,30 @@
         display: none;
       }
 
+      .hero-grid {
+        grid-template-columns: 1fr;
+        gap: 32px;
+      }
+
+      .hero-photo-wrap {
+        max-width: 380px;
+      }
+
       .reasons-list {
         grid-template-columns: 1fr;
       }
     }
 
     @media (max-width: 600px) {
+      .brand-title {
+        font-size: 1.2rem;
+      }
+
+      .btn {
+        padding: 11px 16px;
+        font-size: 0.86rem;
+      }
+
       .approach-card,
       .cta-box {
         padding: 24px 20px;
@@ -372,7 +424,7 @@
         <span class="brand-title">Dra. Angela Patricia Rodríguez Betancur</span>
         <span class="brand-sub">Médica Psiquiatra · Trauma y EMDR</span>
       </a>
-      <nav class="nav-links">
+      <nav class="nav-links" aria-label="Navegación principal">
         <a href="#cuando-buscar-ayuda">¿Cuándo buscar ayuda?</a>
         <a href="#enfoque">Mi enfoque</a>
         <a href="#agenda">Agenda tu consulta</a>
@@ -384,7 +436,7 @@
   <main id="inicio">
     <!-- Presentación -->
     <section class="hero">
-      <div class="container">
+      <div class="container hero-grid">
         <div class="hero-box">
           <span class="eyebrow">Consulta Psiquiátrica y Psicoterapéutica</span>
           <h1>Dra. Angela Patricia Rodríguez Betancur</h1>
@@ -402,6 +454,14 @@
             <a href="#agenda" class="btn btn-primary">Agenda tu consulta</a>
             <a href="#cuando-buscar-ayuda" class="btn btn-outline">¿Cuándo buscar ayuda?</a>
           </div>
+        </div>
+
+        <div class="hero-photo-wrap">
+          <img
+            src="angela1.jpg"
+            alt="Dra. Angela Patricia Rodríguez Betancur, médica psiquiatra especialista en trauma y EMDR"
+            class="hero-photo"
+          />
         </div>
       </div>
     </section>
@@ -460,16 +520,16 @@
             <span class="section-label">Primer Paso</span>
             <h2>Agenda tu consulta.</h2>
             <p>
-              <strong>Dra. Angela Rodríguez Betancur</strong> · Médica Psiquiatra | Trauma y EMDR
+              <strong>Dra. Angela Patricia Rodríguez Betancur</strong> · Médica Psiquiatra | Trauma y EMDR
             </p>
           </div>
 
-          <div style="display: flex; flex-wrap: wrap; gap: 12px;">
+          <div class="cta-actions">
             <!-- Reemplaza TU_NUMERO_WHATSAPP por el número con código de país, ej. 573001234567 -->
             <a
               href="https://wa.me/TU_NUMERO_WHATSAPP?text=Hola%20Dra.%20Angela%2C%20me%20gustar%C3%ADa%20consultar%20informaci%C3%B3n%20para%20agendar%20una%20consulta."
               target="_blank"
-              rel="noopener"
+              rel="noopener noreferrer"
               class="btn btn-primary"
             >
               Agendar por WhatsApp
